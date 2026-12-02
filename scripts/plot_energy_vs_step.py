@@ -1,7 +1,8 @@
 """Energy per force evaluation of two CELL_OPT runs (h-BN and MoS2, stacking axis compressed by 4 %), current CP2K master vs PR.
 
-Energy per cell relative to the lowest energy of the two runs of the same crystal, on a logarithmic axis (the point
-at E_min itself is not shown). One force evaluation per BFGS step.
+Energy per cell relative to the lowest energy of the two runs of the same crystal, on a logarithmic axis down to
+1e-3 meV, below which the convergence criteria do not resolve the energy. One force evaluation per BFGS step; the
+last force evaluation of every run (CP2K's re-evaluation of the energy at the converged cell) is counted but not drawn.
 Usage: python scripts/plot_energy_vs_step.py   (from the repository root) -> figures/fig_energy_vs_step.{pdf,png}
 """
 import gzip
@@ -26,13 +27,13 @@ plt.rcParams.update({"font.size": 10, "font.family": "Liberation Sans", "mathtex
                      "mathtext.rm": "Liberation Sans", "mathtext.it": "Liberation Sans:italic"})
 fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.8))
 for k, (ax, (case, label)) in enumerate(zip(axes, CASES)):
-    e_master = energies("calculations/cell_opt/%s/master/run.out.gz" % case)
-    e_pr = energies("calculations/cell_opt/%s/pr/run.out.gz" % case)
+    e_master = energies("calculations/cell_opt/%s/master/run.out.gz" % case)[:-1]  # without the re-evaluation
+    e_pr = energies("calculations/cell_opt/%s/pr/run.out.gz" % case)[:-1]
     e_ref = min(e_master + e_pr)
     for e, style, name in ((e_master, "o-", "current CP2K master: %d"), (e_pr, "s-", "this PR: %d")):
         steps = [i + 1 for i, x in enumerate(e) if x > e_ref]
         ax.plot(steps, [(e[i - 1] - e_ref) * HA_MEV for i in steps], style, ms=3.5, lw=1.2,
-                color="0.45" if e is e_master else "tab:blue", label=name % len(e))
+                color="0.45" if e is e_master else "tab:blue", label=name % (len(e) + 1))
     ax.set_xlabel("force evaluation (one per BFGS step)")
     ax.set_ylabel(r"$E - E_\mathrm{min}$ (meV per cell)")
     ax.xaxis.set_major_locator(MultipleLocator(5))
@@ -40,8 +41,8 @@ for k, (ax, (case, label)) in enumerate(zip(axes, CASES)):
     ax.set_yscale("log")
     ax.yaxis.set_major_locator(LogLocator(base=10, numticks=12))
     ax.yaxis.set_minor_locator(LogLocator(base=10, subs=range(2, 10), numticks=12))
-    ax.set_xlim(0, len(e_master) + 1)
-    ax.set_ylim(1e-6, 1e4)
+    ax.set_xlim(0, len(e_master) + 2)
+    ax.set_ylim(1e-3, 1e4)
     ax.grid(alpha=0.3)
     ax.text(0.03, 0.96, "(%s) %s" % ("ab"[k], label), transform=ax.transAxes, va="top", ha="left")
     ax.legend(loc="upper right", frameon=True, fancybox=False, edgecolor="black", facecolor="white", framealpha=1,
