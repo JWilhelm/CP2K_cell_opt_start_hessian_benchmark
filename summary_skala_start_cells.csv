@@ -1,0 +1,6 @@
+case,evaluations_master,evaluations_pr,converged_master,converged_pr,E_master_Ha,E_pr_Ha,E_pr_minus_master_meV,max_steps_without_new_lowest_E_master,max_steps_without_new_lowest_E_pr
+PbO_litharge,19,10,1,1,-39.1991215604,-39.1991214238,0.0037,0,1
+PtS2,21,8,1,1,-140.7237834042,-140.7237832812,0.0033,0,0
+SnS2,20,10,1,1,-23.9880043926,-23.9880041290,0.0072,0,3
+SnSe2,20,10,1,1,-22.4229255591,-22.4229251549,0.0110,0,1
+ZrSe2,19,11,1,1,-65.6994442932,-65.6994442691,0.0007,0,1

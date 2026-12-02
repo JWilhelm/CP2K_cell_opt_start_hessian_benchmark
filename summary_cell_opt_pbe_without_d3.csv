@@ -1,0 +1,8 @@
+case,evaluations_master,evaluations_pr,converged_master,converged_pr,E_master_Ha,E_pr_Ha,E_pr_minus_master_meV,max_steps_without_new_lowest_E_master,max_steps_without_new_lowest_E_pr,largest_rise_meV_per_formula_unit_master,largest_rise_meV_per_formula_unit_pr
+GaSe,29,17,1,1,-336.2797015454,-336.2797018407,-0.0080,0,1,0.0,0.5
+PbO_litharge,23,10,1,1,-39.1668632803,-39.1668633178,-0.0010,0,0,0.0,0.0
+PtS2,33,10,1,1,-140.6792292242,-140.6792278438,0.0376,4,1,15.7,0.0
+SnS2,23,10,1,1,-23.9536233354,-23.9536227186,0.0168,0,1,0.0,4.3
+SnSe2,28,10,1,1,-22.3856305591,-22.3856306151,-0.0015,1,1,0.0,17.7
+WS2,29,15,1,1,-177.3506516749,-177.3506501588,0.0413,2,1,0.0,0.0
+ZrSe2,24,10,1,1,-65.6578752068,-65.6578745612,0.0176,0,0,0.0,0.0
