@@ -69,7 +69,7 @@ The number of force evaluations is the number of total-energy lines (`ENERGY|`) 
 - `summary_<set>.csv`: one row per case with the force evaluations of the current master and of the PR, whether both converged, the final energies in Ha, their difference (PR minus current master) in meV, and the longest series of optimization steps without a new lowest energy.
 - `evidence_tables.md`: the two example tables above as printed by `scripts/evidence_tables.py`.
 - `figures/fig_evaluations.pdf`: the figure.
-- `figures/fig_energy_vs_step.pdf` (and `.png`): energy per force evaluation of h-BN and MoS₂ (compressed start cells), current CP2K master vs the PR, drawn by `scripts/plot_energy_vs_step.py` from `calculations/cell_opt/<case>/{master,pr}/run.out.gz`.
+- `figures/fig_energy_vs_step.pdf` (and `.png`): energy per force evaluation (logarithmic axis) of h-BN and MoS₂ (compressed start cells), current CP2K master vs the PR, drawn by `scripts/plot_energy_vs_step.py` from `calculations/cell_opt/<case>/{master,pr}/run.out.gz`.
 - `scripts/`: `make_testbed.py`, `make_testbed_sheared.py`, `make_skala_pbed3.py`, `make_pbe_without_d3.py` and `make_molecule_inputs.py` write the inputs (templates in `input_templates/` and `template.inp`), `collect_benchmark.py` writes the summary tables, `evidence_tables.py` prints the two example tables, `plot_benchmark.py` draws the figure.
 
 ## How to reproduce
