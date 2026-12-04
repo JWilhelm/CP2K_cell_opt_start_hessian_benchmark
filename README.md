@@ -179,3 +179,22 @@ The number of force evaluations is the number of total-energy lines (`ENERGY|`) 
 - Figure: `python3 plot_benchmark.py <folder with summary_*.csv> <figure.pdf>` (Python with numpy and matplotlib).
 - Inputs of the cell sets: `python make_testbed.py <outdir> <setting>...`, `python make_testbed_sheared.py <outdir> <setting>...` `python make_skala_pbed3.py <outdir> <variant>...` and `python make_pbe_without_d3.py <outdir> <variant>...`; the setting `bfgs` is the default optimizer used here.
 - Inputs of the molecules: `python3 make_molecule_inputs.py` in the folder that is to hold the inputs (needs ASE for the G2 geometries).
+
+## Model Hessians of Swart and Bickelhaupt and of Wang et al. (same 239 crystals)
+
+Proposed in the review of cp2k/cp2k#6748. The same 478 start cells as above, with two further model Hessians in place of the one of Lindh, each with the same lower eigenvalue bound 0.1 Ha/bohr² as the PR. `figures/fig_swart_wang.png` (and `.pdf`) shows the result.
+
+![Force evaluations and runs with rising energy for the model Hessians of Swart-Bickelhaupt, Wang et al. and Lindh](figures/fig_swart_wang.png)
+
+(a) Force evaluations with the two model Hessians against the unit start Hessian of the current CP2K master, one point for each start cell where both converge. (b) Total force evaluations and (c) number of optimizations whose energy rises more than 10 meV per cell above the start energy, over the 470 start cells where all four settings converge.
+
+**The two model Hessians** (test patch on the PR, not part of it): ρ_AB = exp(1 − r_AB/(r_A + r_B)) with covalent radii r_A of Pyykkö and Atsumi (Chem. Eur. J. 15, 186 (2009), metals −10 %, the table `setrcov` in CP2K), bond spring 0.35 ρ_AB^3, angle spring k (ρ_AB ρ_BC (0.12 + 0.88 sin θ))^2.
+
+- Swart and Bickelhaupt, Int. J. Quantum Chem. 106, 2536 (2006), with the constants as given by Wang et al.: bonds only for ρ_AB ≥ 0.3, k = 0.15.
+- Wang, Luo, Wang, Liu, J. Chem. Theory Comput. 21, 10893 (2025) (arXiv:2508.07544, Appendix B): all atom pairs are bonds, angles for ρ_AB ρ_BC ≥ 0.09, k = 0.075, angles near 0° scaled down and near-linear angles with a second bending direction as described there.
+
+**Files.**
+
+- `calculations/cell_opt_239_crystals/<crystal>/{compressed,expanded}/{swart,wang}/`: `run.inp` and `run_filtered.out` as above (the inputs are those of `e1`).
+- `summary_cell_opt_swart_wang.csv`: one row for each run, columns as in `summary_cell_opt_239_crystals.csv`.
+- `scripts/cell_opt_swart_wang/`: `swart_wang_patch.py` (applies the model to `src/motion/bfgs_optimizer.F` of the PR, `S` or `W`), `patch_swart.diff` and `patch_wang.diff` (the resulting changes), `plot_swart_wang.py` (draws the figure and prints the totals: `python3 scripts/cell_opt_swart_wang/plot_swart_wang.py`).

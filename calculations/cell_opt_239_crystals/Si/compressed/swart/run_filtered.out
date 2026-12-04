@@ -1,0 +1,74 @@
+ CP2K| source code revision number:                                   daa8b1faf2
+ CELL| Volume [angstrom^3]:                                            37.130820
+ CELL| Vector a [angstrom]:       0.016     2.698     2.678   |a| =     3.801644
+ CELL| Vector b [angstrom]:       2.659     0.053     2.642   |b| =     3.748409
+ CELL| Vector c [angstrom]:       2.663     2.666     0.048   |c| =     3.768615
+ CELL| Volume [angstrom^3]:                                            37.130820
+ CELL| Vector a [angstrom]:       0.016     2.698     2.678   |a| =     3.801644
+ CELL| Vector b [angstrom]:       2.659     0.053     2.642   |b| =     3.748409
+ CELL| Vector c [angstrom]:       2.663     2.666     0.048   |c| =     3.768615
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -7.887553702693145
+ CELL| Volume [angstrom^3]:                                            37.585802
+ CELL| Vector a [angstrom]:       0.016     2.699     2.679   |a| =     3.803206
+ CELL| Vector b [angstrom]:       2.673     0.045     2.648   |b| =     3.762798
+ CELL| Vector c [angstrom]:       2.667     2.677     0.030   |c| =     3.778783
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -7.890229744762269
+ OPT| RMS gradient                                                  0.0102560791
+ OPT| Convergence limit for RMS gradient                            0.0000500000
+ CELL| Volume [angstrom^3]:                                            38.701917
+ CELL| Vector a [angstrom]:       0.016     2.704     2.684   |a| =     3.809638
+ CELL| Vector b [angstrom]:       2.707     0.026     2.663   |b| =     3.797136
+ CELL| Vector c [angstrom]:       2.679     2.700    -0.014   |c| =     3.803775
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -7.892823282992643
+ OPT| RMS gradient                                                  0.0019739433
+ OPT| Convergence limit for RMS gradient                            0.0000500000
+ CELL| Volume [angstrom^3]:                                            39.027610
+ CELL| Vector a [angstrom]:       0.016     2.706     2.687   |a| =     3.813544
+ CELL| Vector b [angstrom]:       2.716     0.021     2.667   |b| =     3.806543
+ CELL| Vector c [angstrom]:       2.684     2.705    -0.025   |c| =     3.810892
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -7.892972263520816
+ OPT| RMS gradient                                                  0.0018433094
+ OPT| Convergence limit for RMS gradient                            0.0000500000
+ CELL| Volume [angstrom^3]:                                            39.454237
+ CELL| Vector a [angstrom]:       0.016     2.711     2.691   |a| =     3.819997
+ CELL| Vector b [angstrom]:       2.728     0.015     2.672   |b| =     3.818471
+ CELL| Vector c [angstrom]:       2.691     2.712    -0.039   |c| =     3.820080
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -7.893096118489632
+ OPT| RMS gradient                                                  0.0015177924
+ OPT| Convergence limit for RMS gradient                            0.0000500000
+ CELL| Volume [angstrom^3]:                                            39.703445
+ CELL| Vector a [angstrom]:       0.016     2.714     2.694   |a| =     3.824598
+ CELL| Vector b [angstrom]:       2.734     0.012     2.675   |b| =     3.825219
+ CELL| Vector c [angstrom]:       2.695     2.714    -0.046   |c| =     3.825372
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -7.893146843307536
+ OPT| RMS gradient                                                  0.0007574984
+ OPT| Convergence limit for RMS gradient                            0.0000500000
+ CELL| Volume [angstrom^3]:                                            39.747190
+ CELL| Vector a [angstrom]:       0.016     2.715     2.695   |a| =     3.825952
+ CELL| Vector b [angstrom]:       2.735     0.011     2.676   |b| =     3.826284
+ CELL| Vector c [angstrom]:       2.696     2.714    -0.047   |c| =     3.826251
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -7.893157198898252
+ OPT| RMS gradient                                                  0.0001747056
+ OPT| Convergence limit for RMS gradient                            0.0000500000
+ CELL| Volume [angstrom^3]:                                            39.728198
+ CELL| Vector a [angstrom]:       0.016     2.715     2.695   |a| =     3.825857
+ CELL| Vector b [angstrom]:       2.735     0.011     2.675   |b| =     3.825716
+ CELL| Vector c [angstrom]:       2.696     2.714    -0.046   |c| =     3.825809
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -7.893157959223482
+ OPT| RMS gradient                                                  0.0000285880
+ OPT| Convergence limit for RMS gradient                            0.0000500000
+ CELL| Volume [angstrom^3]:                                            39.721294
+ CELL| Vector a [angstrom]:       0.016     2.715     2.695   |a| =     3.825771
+ CELL| Vector b [angstrom]:       2.734     0.012     2.675   |b| =     3.825520
+ CELL| Vector c [angstrom]:       2.696     2.714    -0.046   |c| =     3.825638
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -7.893158004546901
+ OPT| RMS gradient                                                  0.0000188737
+ OPT| Convergence limit for RMS gradient                            0.0000500000
+ ***                    GEOMETRY OPTIMIZATION COMPLETED                      ***
+                    Reevaluating energy at the minimum
+ CELL| Volume [angstrom^3]:                                            39.721294
+ CELL| Vector a [angstrom]:       0.016     2.715     2.695   |a| =     3.825771
+ CELL| Vector b [angstrom]:       2.734     0.012     2.675   |b| =     3.825520
+ CELL| Vector c [angstrom]:       2.696     2.714    -0.046   |c| =     3.825638
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -7.893158121266765
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-04 14:10:48.537
