@@ -188,7 +188,7 @@ Proposed in the review of cp2k/cp2k#6748. The same 478 start cells as above, wit
 
 (a) Force evaluations with the two model Hessians against the unit start Hessian of the current CP2K master, one point for each start cell where both converge. (b) Total force evaluations and (c) number of optimizations whose energy rises more than 10 meV per cell above the start energy, over the 470 start cells where all four settings converge.
 
-**The two model Hessians** (test patch on the PR, not part of it): ρ_AB = exp(1 − r_AB/(r_A + r_B)) with covalent radii r_A of Pyykkö and Atsumi (Chem. Eur. J. 15, 186 (2009), metals −10 %, the table `setrcov` in CP2K), bond spring 0.35 ρ_AB^3, angle spring k (ρ_AB ρ_BC (0.12 + 0.88 sin θ))^2.
+**The two model Hessians** (test patch on the PR, not part of it): ρ_AB = exp(1 − r_AB/(r_A + r_B)) with covalent radii r_A of Pyykkö and Atsumi (Chem. Eur. J. 15 (2009), metals −10 %, the table `setrcov` in CP2K), bond spring 0.35 ρ_AB^3, angle spring k (ρ_AB ρ_BC (0.12 + 0.88 sin θ))^2.
 
 - Swart and Bickelhaupt, Int. J. Quantum Chem. 106, 2536 (2006), with the constants as given by Wang et al.: bonds only for ρ_AB ≥ 0.3, k = 0.15.
 - Wang, Luo, Wang, Liu, J. Chem. Theory Comput. 21, 10893 (2025) (arXiv:2508.07544, Appendix B): all atom pairs are bonds, angles for ρ_AB ρ_BC ≥ 0.09, k = 0.075, angles near 0° scaled down and near-linear angles with a second bending direction as described there.
