@@ -1,0 +1,60 @@
+starts with all 4 settings finished: 477, all 4 converged: 469
+unit  converged  472/477  evaluations  20175  fewer than unit    0  more    0  max |E_final - E_final(unit)|    0.000 meV  runs rising > 10 meV above start   15
+e1    converged  473/477  evaluations  11957  fewer than unit  446  more   19  max |E_final - E_final(unit)|  234.294 meV  runs rising > 10 meV above start   35
+e2    converged  474/477  evaluations  10372  fewer than unit  427  more   40  max |E_final - E_final(unit)|  565.423 meV  runs rising > 10 meV above start  160
+e3    converged  474/477  evaluations  11361  fewer than unit  428  more   40  max |E_final - E_final(unit)|  590.553 meV  runs rising > 10 meV above start  238
+
+starts with all 4 converged to the same minimum (within 1 meV): 416
+unit  evaluations  17278
+e1    evaluations   9909
+e2    evaluations   8267
+e3    evaluations   8940
+
+structure type   starts   unit     e1     e2     e3
+rocksalt            114   4795   2681   1973   2263
+zincblende           54   1935    991    783    920
+fluorite             32   1461    734    560    625
+fcc                  30    891    643    451    449
+hcp                  30   1221    664    542    651
+bcc                  24    923    654    482    456
+rutile               21   1206    740    661    657
+wurtzite             16    660    377    279    304
+CsCl                 15    542    340    218    316
+perovskite           13    642    471    569    505
+A15                  10    355    160    372    388
+diamond               8    263    126    108    134
+2H-MoS2               8    485    241    259    237
+A7                    5    218    111     93    116
+CdI2                  4    210    108     70     78
+Cu3Au                 4    153    117    121    124
+pyrite                4    120     45    153    133
+PdO                   4    256    139    116    122
+A8                    4    211     91     91     91
+cuprite               3    269    194    110     91
+corundum              2     63     27     35     32
+bct                   2     81     56     28     46
+sc                    2     53     31     25     27
+ReO3                  2     67     46     42     45
+WC                    2     55     22     27     27
+anatase               1     81     40     35     36
+graphite              1     29     22     31     27
+h-BN                  1     33     38     33     40
+
+final energy compared with the unit start Hessian (starts with all 4 converged)
+e1    higher by > 1 meV:   11 (> 10 meV:   5)   lower by > 1 meV:   14 (> 10 meV:   3)
+e2    higher by > 1 meV:   16 (> 10 meV:   6)   lower by > 1 meV:   19 (> 10 meV:   9)
+e3    higher by > 1 meV:   18 (> 10 meV:   8)   lower by > 1 meV:   23 (> 10 meV:  10)
+  FeO          compressed unit: 62/    +0.0 e1: 34/   +65.7 e2: 42/    -0.0 e3: 46/  +590.6
+  MnS          compressed unit: 64/    +0.0 e1: 30/  +234.3 e2: 17/  +565.4 e3: 18/  +565.4
+  FeO          expanded   unit: 62/    +0.0 e1: 39/    +0.0 e2: 21/  +525.2 e3: 39/  +524.9
+  MnO          compressed unit: 54/    +0.0 e1: 40/    +0.0 e2: 32/  -290.1 e3: 42/  -290.2
+  MnO          expanded   unit: 81/    +0.0 e1: 46/    -0.0 e2: 33/  -290.1 e3: 48/  -290.1
+  MnS          expanded   unit: 51/    +0.0 e1: 32/    +0.0 e2: 18/  +240.9 e3: 31/    +0.0
+  Bi           compressed unit: 52/    +0.0 e1: 23/    -0.0 e2: 27/    -0.0 e3: 32/  +103.9
+  MnF2         compressed unit: 69/    +0.0 e1:187/    -9.7 e2: 38/   -49.0 e3: 45/   -46.8
+  Mg           compressed unit:114/    +0.0 e1:102/   -40.8 e2: 41/   -15.1 e3: 58/   -36.4
+  MnF2         expanded   unit: 48/    +0.0 e1: 35/    +0.0 e2: 76/    +1.5 e3: 44/   -38.6
+  BiF3         expanded   unit:116/    +0.0 e1: 61/   +35.0 e2: 34/   +35.0 e3: 53/   +34.6
+  TlBr         compressed unit: 35/    +0.0 e1: 29/    -0.0 e2: 12/   -30.2 e3: 22/   -30.2
+
+not converged: [(('CoF2', 'expanded'), 'unit'), (('CoF2', 'expanded'), 'e1'), (('Mg2Si', 'compressed'), 'unit'), (('Mg2Si', 'compressed'), 'e2'), (('Mg2Si', 'compressed'), 'e3'), (('Mg2Si', 'expanded'), 'unit'), (('Mg2Si', 'expanded'), 'e1'), (('Mg2Si', 'expanded'), 'e2'), (('Mg2Sn', 'compressed'), 'unit'), (('Mg2Sn', 'compressed'), 'e3'), (('Mg2Sn', 'expanded'), 'e1'), (('Mg2Sn', 'expanded'), 'e2'), (('MgH2', 'compressed'), 'e1'), (('NaBr', 'expanded'), 'e3'), (('PbF2', 'compressed'), 'unit')]

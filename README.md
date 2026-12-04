@@ -49,6 +49,101 @@ Example for the α table: `GEO_OPT` of H₂O (PBE, DZVP-MOLOPT-SR-GTH) from the 
 
 With the current master the order O H H stops, converged by the criteria, 2.5 meV above the minimum that the order H H O reaches; with the α fix both orders take the identical path. The 5 pairs that depend on the atom order in both versions are BF₃ (displaced), ClF₃ (G2), H₂CO (G2), H₂O (G2) and SO₂ (displaced). In these 5 pairs the energies of the two atom orders differ already at the first or second force evaluation by 3·10⁻¹³ to 10⁻⁹ Ha, identically with the current master and with the α fix: round-off from the different summation order, which grows over the optimization, not the start Hessian.
 
+## 239 crystals (set `cell_opt_239_crystals`)
+
+This set answers the question whether the result of the 16 crystals above holds for many different crystals. `figures/fig_239_crystals.png` (and `.pdf`) shows the result.
+
+![Force evaluations and runs with rising energy for 239 crystals](figures/fig_239_crystals.png)
+
+- Panel (a): force evaluations with the PR against force evaluations with the current CP2K master, on logarithmic axes, one point for each of the 471 start cells where both converge. Points below the dashed diagonal need fewer force evaluations with the PR.
+- Panel (b): total force evaluations of the four start Hessians over the 469 start cells where all four converge.
+- Panel (c): number of runs whose energy rises at some step more than 10 meV per cell above the energy of the start cell, same four start Hessians and same 469 start cells.
+
+**Crystals and start cells.** 239 crystals in their experimental structures (lattice constants from standard tables, see `scripts/cell_opt_239_crystals/real_crystals.py`) of 30 structure types; the full list is at the end of this section. Every crystal has two start cells (478 in total): the experimental cell with a random symmetric strain, whose diagonal elements are −3 % ± 1 % (`compressed`) or +3 % ± 1 % (`expanded`) and whose off-diagonal elements are within ± 2 %, and every atom displaced by 0.05 Å in a random direction (fixed seeds). No symmetry is used.
+
+**The four start Hessians** (folder names):
+
+- `unit`: `USE_MODEL_HESSIAN F`, the unit start Hessian. This takes the same code path as the current CP2K master.
+- `e1`: `USE_MODEL_HESSIAN T`, eigenvalues of the model Hessian below 0.1 Ha/bohr² raised to 0.1. This is cp2k/cp2k#6748.
+- `e2`: as `e1` with 10⁻² Ha/bohr².
+- `e3`: as `e1` with 10⁻³ Ha/bohr².
+
+**Method.** PBE-D3(BJ), DZVP-MOLOPT-PBE-GTH basis sets (`BASIS_MOLOPT_UZH`) with GTH-PBE pseudopotentials, plane-wave cutoff 800 Ry with `REL_CUTOFF` 60, Monkhorst-Pack k mesh with N_i = ceil(20 Å / |a_i|) points along lattice vector a_i (for example 5x5x7 for rutile SnO₂), Fermi-Dirac smearing at 1000 K for all crystals, Broyden mixing, no spin polarisation (so FeO, MnO, MnS, MnF₂ and the other magnetic crystals are computed non-magnetic), `STRESS_TENSOR ANALYTICAL`, `CELL_OPT` with `BFGS`, `MAX_FORCE` 10⁻⁴ Ha/bohr, `RMS_FORCE` 5·10⁻⁵ Ha/bohr, `PRESSURE_TOLERANCE` 10 bar, `MAX_ITER` 200.
+
+**CP2K version.** All four settings use cp2k/cp2k#6748 at commit 8d69208cbc (the later commit 942c6ad56e of the PR only updates reference values of regtests). `e2` and `e3` are test builds of this commit in which the one number 0.1 is replaced by 10⁻² and 10⁻³.
+
+**Example.** Rutile SnO₂, compressed start cell, k mesh 5x5x7:
+
+| | Force evaluations | Final energy relative to the start cell [meV per cell] |
+|---|---|---|
+| current CP2K master (`unit`) | 52 | −1051.43 |
+| PR (`e1`) | 31 | −1051.39 |
+
+**PR compared with the current CP2K master** (471 of 478 start cells where both converge):
+
+- Force evaluations: 20394 with the current master, 12143 with the PR (−40 %). The PR needs fewer in 447 start cells, the same number in 4 and more in 20; the largest increases are MnF₂ compressed (69 → 187) and Ba compressed (26 → 47).
+- Final energies: within 1 meV per cell in 446 start cells; with the PR higher by more than 1 meV in 11 and lower in 14. The largest differences are MnS compressed (+234 meV), FeO compressed (+66 meV), Mg compressed (−41 meV) and BiF₃ expanded (+35 meV). MnS and FeO are transition-metal compounds computed without spin polarisation, which have several minima.
+
+**All four start Hessians** (469 start cells where all four converge):
+
+| Start Hessian | Force evaluations | Runs rising more than 10 meV per cell above the start energy |
+|---|---|---|
+| unit (current CP2K master) | 20175 | 15 |
+| model, lowest eigenvalue 10⁻³ Ha/bohr² | 11361 | 238 |
+| model, lowest eigenvalue 10⁻² Ha/bohr² | 10372 | 160 |
+| model, lowest eigenvalue 0.1 Ha/bohr² (PR) | 11957 | 35 |
+
+The bound 10⁻² needs 13 % fewer force evaluations than 0.1, but 4.6 times more runs rise in energy (160 compared with 35), and the final energy differs from the unit start Hessian by more than 10 meV per cell in 15 start cells (8 with 0.1). This is why the PR keeps 0.1. With the PR, 35 runs rise more than 10 meV above the start energy, compared with 15 runs of the current master; `BFGS` without line search rejects no step in either version.
+
+**Convergence.** 477 of the 478 start cells finished with all four settings; of these, 472 converge within 200 steps with `unit`, 473 with `e1`, 474 with `e2` and 474 with `e3`. Not converged: Mg₂Si (both start cells: `unit`; compressed also `e2`, `e3`; expanded also `e1`, `e2`), Mg₂Sn (compressed: `unit`, `e3`; expanded: `e1`, `e2`), CoF₂ expanded (`unit`, `e1`), PbF₂ compressed (`unit`), MgH₂ compressed (`e1`), NaBr expanded (`e3`). The one start cell that did not finish is Ne compressed with `e3`: CP2K aborted at force evaluation 61 after the cell had become strongly distorted (`unit` and `e1` converge for this start cell, `e2` does not within 200 steps).
+
+**Files.**
+
+- `calculations/cell_opt_239_crystals/<crystal>/{compressed,expanded}/{unit,e1,e2,e3}/`: `run.inp` (CP2K input) and `run_filtered.out` (the lines of the CP2K output that the analysis reads: total energies, cell vectors, convergence lines). The folders of five crystals carry the structure in the name: `TiO2-rutile`, `TiO2-anatase`, `SiO2-stishovite`, `BN-wurtzite`, `Al2O3-corundum`.
+- `summary_cell_opt_239_crystals.csv`: one row for each run with the number of force evaluations (`n`), whether it converged (`conv`), the final energy in Ha (`E_final`), and the energy after the first step (`dE_first`), the highest energy (`dE_max`) and the final energy (`dE_final`) in meV per cell relative to the energy of the start cell.
+- `summary_cell_opt_239_crystals.txt`: the totals printed by the collect script, also for each structure type.
+- `scripts/cell_opt_239_crystals/`: `real_crystals.py` (table of the crystals), `make_crystal_cellopt_inputs.py` (writes the inputs), `farm.sbatch` (runs 16 calculations with 8 MPI ranks each on one node), `collect_239_crystals.py` (writes the summary), `plot_239_crystals.py` (draws the figure).
+
+**How to rerun** (from the top folder of the repository):
+
+- Inputs: `python3 scripts/cell_opt_239_crystals/make_crystal_cellopt_inputs.py`
+- One calculation: `cp2k.psmp -i run.inp -o run.out` in the folder of the run, with a build of cp2k/cp2k#6748; the inputs need `BASIS_MOLOPT_UZH`, `POTENTIAL_UZH` and `dftd3.dat`, all distributed with CP2K. Many calculations: `farm.sbatch` with `LIST` set to a file with one line "<run folder> <folder of the CP2K build>" for each run.
+- Summary: `python3 scripts/cell_opt_239_crystals/collect_239_crystals.py > summary_cell_opt_239_crystals.txt` (reads `run_filtered.out`).
+- Figure: `python3 scripts/cell_opt_239_crystals/plot_239_crystals.py summary_cell_opt_239_crystals.csv figures/fig_239_crystals.png`
+
+**The 239 crystals by structure type.**
+
+- **rocksalt** (61): LiH, NaH, LiF, LiCl, LiBr, LiI, NaF, NaCl, NaBr, NaI, KF, KCl, KBr, KI, RbF, RbCl, RbBr, RbI, CsF, MgO, CaO, SrO, BaO, MgS, CaS, SrS, BaS, CaSe, SrSe, BaSe, CaTe, SrTe, BaTe, MnO, FeO, CoO, NiO, CdO, MnS, TiC, TiN, VC, VN, CrN, ZrC, ZrN, NbC, NbN, HfC, HfN, TaC, ScN, YN, PbS, PbSe, PbTe, SnTe, AgF, AgCl, AgBr, PdH
+- **zincblende** (27): BN, BP, BAs, SiC, AlP, AlAs, AlSb, GaP, GaAs, GaSb, InP, InAs, InSb, ZnS, ZnSe, ZnTe, CdTe, HgS, HgSe, HgTe, CuCl, CuBr, CuI, AgI, BeS, BeSe, BeTe
+- **fluorite** (22): CaF₂, SrF₂, BaF₂, CdF₂, PbF₂, Li₂O, Na₂O, K₂O, Rb₂O, Li₂S, Na₂S, K₂S, Mg₂Si, Mg₂Ge, Mg₂Sn, Be₂C, AuAl₂, AuGa₂, AuIn₂, CoSi₂, NiSi₂, TiH₂
+- **rutile** (19): TiO₂, SnO₂, GeO₂, PbO₂, RuO₂, IrO₂, OsO₂, RhO₂, CrO₂, VO₂, MnO₂, MgF₂, MnF₂, FeF₂, CoF₂, NiF₂, ZnF₂, MgH₂, SiO₂ (stishovite)
+- **hcp** (16): He, Be, Mg, Sc, Ti, Co, Zn, Y, Zr, Tc, Ru, Cd, Hf, Re, Os, Tl
+- **fcc** (16): Ne, Ar, Kr, Xe, Ca, Sr, Ni, Cu, Rh, Pd, Ag, Ir, Pt, Au, Al, Pb
+- **bcc** (13): Li, Na, K, Rb, Cs, Ba, V, Cr, Fe, Nb, Mo, Ta, W
+- **perovskite** (10): SrTiO₃, BaTiO₃, KTaO₃, BaZrO₃, KMgF₃, KZnF₃, KNiF₃, KMnF₃, KCoF₃, RbCaF₃
+- **CsCl** (9): CsCl, CsBr, CsI, TlCl, TlBr, NiAl, FeAl, CoAl, CuZn
+- **wurtzite** (8): ZnO, BeO, AlN, GaN, InN, CdS, CdSe, BN
+- **A15** (5): Nb₃Sn, V₃Si, Cr₃Si, Mo₃Si, Nb₃Al
+- **diamond** (4): C, Si, Ge, Sn
+- **2H-MoS₂** (4): MoS₂, WS₂, MoSe₂, WSe₂
+- **A7** (3): As, Sb, Bi
+- **A8** (2): Se, Te
+- **cuprite** (2): Cu₂O, Ag₂O
+- **Cu₃Au** (2): Cu₃Au, Ni₃Al
+- **pyrite** (2): FeS₂, RuS₂
+- **CdI₂** (2): TiS₂, CdI₂
+- **PdO** (2): PdO, PtO
+- **bct** (1): In
+- **graphite** (1): graphite
+- **sc** (1): Po
+- **BiF₃** (1): BiF₃
+- **ReO₃** (1): ReO₃
+- **h-BN** (1): h-BN
+- **WC** (1): WC
+- **anatase** (1): TiO₂
+- **corundum** (1): Al₂O₃
+- **XeF₂** (1): XeF₂
+
 ## What was tested
 
 Every start structure is optimized twice, with the current master (`master`) and with the PR (`pr`). The inputs are identical except that the `pr` inputs of the sets `cell_opt` and `cell_opt_sheared` set `USE_MODEL_HESSIAN T`. For the cell sets the PR is cp2k/cp2k#6748, for the molecules it is the α fix, now cp2k/cp2k#6751.
@@ -57,6 +152,7 @@ Every start structure is optimized twice, with the current master (`master`) and
 - `cell_opt_sheared`, 12 runs: six three-dimensionally bonded crystals (Si, diamond, α-quartz, rutile TiO₂, wurtzite ZnO, urea) in their experimental structures, strained by x → (1 ± ε) x with 1-2 % normal and 1-1.5 % shear components in ε at fixed fractional coordinates (`*_sheared_plus`, `*_sheared_minus`).
 - `skala_start_cells`, 5 runs: SnSe₂, SnS₂, PtS₂, ZrSe₂ and PbO (litharge), started from the start cells of RPA cell optimizations of these layered crystals.
 - `cell_opt_pbe_without_d3`, 7 runs: SnSe₂, SnS₂, PtS₂, ZrSe₂, PbO (litharge), GaSe and WS₂ from their experimental cells with PBE without dispersion correction, so that the layers start far too close and the optimization has to expand the stacking axis a lot. The summary table also gives the largest rise of the energy in one step above the lowest energy reached before, in meV per formula unit.
+- `cell_opt_239_crystals`, 1912 runs: 239 experimental crystals of 30 structure types, each from a compressed and an expanded start cell with random shear and randomly displaced atoms, each with four start Hessians (unit, model Hessian with lowest eigenvalue 0.1, 10⁻² and 10⁻³ Ha/bohr²). This set has its own method, CP2K version and folder layout; see the section "239 crystals" below.
 - `geo_opt_molecules`, 204 runs: 51 molecules (G2 molecules without unpaired electrons, with H, B-F and Al-Cl, plus HSSH, PCl₃, SiH₃Cl and P₄), each from the G2 geometry (`g2`) and from that geometry with every atom displaced randomly (σ = 0.1 Å, fixed seed; `rattled`), each with the atoms as listed (`fwd`) and in the reverse order (`rev`) at the same coordinates.
 
 Method of the cell sets: PBE-D3(BJ) (PBE without dispersion correction in `cell_opt_pbe_without_d3`), TZV2P-MOLOPT-PBE-GTH basis sets with GTH-PBE pseudopotentials, plane-wave cutoff 1000 Ry with `REL_CUTOFF` 60, Monkhorst-Pack k meshes, Fermi-Dirac smearing at 300 K for Bi₂Se₃, Bi₂Te₃ and the set `skala_start_cells`, `STRESS_TENSOR ANALYTICAL`, `KEEP_SPACE_GROUP T`, `CELL_OPT` with the default optimizer `BFGS`, `MAX_FORCE` 10⁻⁴ Ha/bohr, `RMS_FORCE` 5·10⁻⁵ Ha/bohr, `PRESSURE_TOLERANCE` 10 bar, `MAX_ITER` 100. Method of the molecules: PBE, DZVP-MOLOPT-SR-GTH basis sets with GTH-PBE pseudopotentials, cutoff 500 Ry, cubic box of at least 14 Å, `GEO_OPT` with `BFGS` and the default convergence criteria.
